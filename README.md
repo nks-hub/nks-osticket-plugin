@@ -1,6 +1,6 @@
 # NKS osTicket API
 
-[![Version](https://img.shields.io/badge/version-1.3.0-orange.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/github/v/release/nks-hub/nks-osticket-plugin)](https://github.com/nks-hub/nks-osticket-plugin/releases)
 [![PHP](https://img.shields.io/badge/PHP-8.0+-777BB4.svg?logo=php&logoColor=white)](#requirements)
 [![osTicket](https://img.shields.io/badge/osTicket-1.18-0E6EB8.svg)](https://osticket.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
