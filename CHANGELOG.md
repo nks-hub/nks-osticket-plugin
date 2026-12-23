@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- `tickets.create` with `priority` returned `422 Priority Level is a required
+  field` on installs where the priority field of the ticket form is required.
+
 ## [1.4.0] - 2026-11-06
 
 ### Added
