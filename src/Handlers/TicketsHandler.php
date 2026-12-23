@@ -182,7 +182,9 @@ final class TicketsHandler
             $vars['topicId'] = (int)$params['topicId'];
         }
         if (!empty($params['priority'])) {
-            $vars['priorityId'] = (int)$params['priority'];
+            // The ticket form validates its own "priority" field; osTicket applies
+            // priorityId only after that, too late when the field is required.
+            $vars['priority'] = $vars['priorityId'] = (int)$params['priority'];
         }
         if ($vars['email'] === '') {
             // osTicket requires a submitter e-mail; use a system fallback.
