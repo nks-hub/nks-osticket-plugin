@@ -19,6 +19,7 @@ It covers tickets (list, search, get, create, update, reply, delete), statistics
 - 👤 **Writes as a real agent** - Replies and notes are posted as an osTicket agent (`staffId`), so the poster name, signature, from-name and auto-claim are filled in
 - 📧 **Emailed replies** - `tickets.reply` sends the reply to the customer, with selectable recipients (`replyTo`)
 - 🌳 **Subtickets** - Native parent/child tickets via `ticket_pid`, no third-party plugin
+- 📝 **Custom fields** - `tickets.get` returns the custom fields of the ticket details form and of help topic forms
 - 📎 **Attachments** - Replies can carry files, thread entries list their attachments (`fileId`, `cid`) and `attachments.download` fetches them
 - 🧩 **No core changes** - A single web entry boots osTicket and dispatches a flat `action` string to a handler
 
@@ -97,6 +98,14 @@ GET /api/nks-osticket.php?action=tickets.list&status=open&limit=5
 `attachments` on `tickets.reply` is a list of `{ "name": "screenshot.jpg", "type": "image/jpeg", "data": "<base64>" }`. The files are stored on the reply and sent with its email when **Admin Panel → Settings → Emails → Attachments** is on. Each file is capped by osTicket's maximum file size setting; a larger one is rejected with `413`. The response reports how many attachments were stored.
 
 `tickets.get` returns an `attachments` array on each thread entry (`fileId`, `name`, `type`, `size`, `inline`, `cid`). `fileId` is the id `attachments.download` expects, and `cid` matches the `cid:<...>` markers inline images use in the entry body.
+
+`tickets.get` also returns `customFields`, a list with one item per custom field on the ticket details form and on the forms attached to the help topic:
+
+```json
+{ "id": 48, "name": "order_no", "label": "Order number", "type": "text", "form": "Ticket Details", "value": "A-1024" }
+```
+
+`name` is the variable set in the form designer and can be empty; `id` identifies the field in that case. `value` is the text osTicket shows for the field (`Linux` for a choice, `Yes` for a checkbox, a date in the helpdesk's format) or `null` when it is not filled in. Subject, message and priority are not listed. A field without agent *View* permission is left out, and so is a field added to the form after the ticket was created, until an agent opens the ticket in the staff panel. Custom fields cannot be set through the API yet.
 
 ## Authentication
 

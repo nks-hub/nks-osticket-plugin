@@ -33,6 +33,9 @@ final class TicketsHandler
      */
     private const DEFAULT_STAFF_ID = 1;
 
+    /** Fields of the ticket details form that have their own place in the response. */
+    private const BUILT_IN_FIELDS = ['subject', 'message', 'priority'];
+
     /** @var array<int,string>|null Cached priority id => description map. */
     private ?array $priorityMap = null;
 
@@ -485,8 +488,47 @@ final class TicketsHandler
         $data = $this->summary($ticket);
         $data['user'] = ['name' => (string)$ticket->getName(), 'email' => (string)$ticket->getEmail()];
         $data['source'] = $ticket->getSource();
+        $data['customFields'] = $this->customFields($ticket);
         $data['thread'] = $this->threadEntries($ticket);
         return $data;
+    }
+
+    /**
+     * Values of the custom fields on the ticket details form and on the forms
+     * attached to its help topic. Fields hidden from agents stay hidden here.
+     *
+     * @return array<int,array<string,mixed>>
+     */
+    private function customFields(\Ticket $ticket): array
+    {
+        $out = [];
+        foreach (\DynamicFormEntry::forTicket($ticket->getId()) as $entry) {
+            $form = $entry->getDynamicForm();
+            if (!$form) {
+                continue;
+            }
+            $isTicketForm = $form->get('type') === 'T';
+            foreach ($entry->getAnswers() as $answer) {
+                $field = $answer->field;
+                if (!$field || !$field->isVisibleToStaff()) {
+                    continue;
+                }
+                $name = (string)$field->get('name');
+                if ($isTicketForm && in_array($name, self::BUILT_IN_FIELDS, true)) {
+                    continue;
+                }
+                $raw = $answer->get('value');
+                $out[] = [
+                    'id' => (int)$field->get('id'),
+                    'name' => $name,
+                    'label' => (string)$field->get('label'),
+                    'type' => (string)$field->get('type'),
+                    'form' => (string)$form->getTitle(),
+                    'value' => $raw === null || $raw === '' ? null : (string)$answer->toString(),
+                ];
+            }
+        }
+        return $out;
     }
 
     /**

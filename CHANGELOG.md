@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-24
+
+### Added
+- `tickets.get` returns `customFields`, the custom fields of the ticket details
+  form and of the forms attached to its help topic, each with `id`, `name`,
+  `label`, `type`, `form` and `value`. Fields that agents cannot see in the
+  staff panel are left out.
+
 ### Fixed
 - `tickets.create` with `priority` returned `422 Priority Level is a required
   field` on installs where the priority field of the ticket form is required.
