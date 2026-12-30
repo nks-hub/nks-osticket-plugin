@@ -35,7 +35,7 @@ It covers tickets (list, search, get, create, update, reply, delete), statistics
 ```bash
 git clone https://github.com/nks-hub/nks-osticket-plugin.git
 cd nks-osticket-plugin
-OSTICKET_WEB=/path/to/osticket/upload ./deploy.sh
+OSTICKET_WEB=/path/to/osticket/upload bash deploy.sh
 # then chown the copied files to your web user
 ```
 
@@ -131,7 +131,7 @@ Read paths use the ORM's `->values()` projection instead of hydrating full `Tick
 
 ## Development
 
-The repository has no automated test suite. After a change, deploy to a test osTicket instance with `deploy.sh` and check the endpoint, for example:
+The repository has no automated test suite. After a change, deploy to a test osTicket instance with `bash deploy.sh` and check the endpoint, for example:
 
 ```bash
 curl -H "X-Api-Key: <your osTicket API key>" \
